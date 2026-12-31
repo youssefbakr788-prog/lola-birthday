@@ -1,4 +1,7 @@
-LOLA Birthday — Clean Final
-Open index.html in any modern browser. All assets are local.
-Full-screen scene navigation by Next/Previous buttons, keyboard arrows.
-Cake: tap candles. Rose: bloom on entry or tap. Letter: open the envelope.
+LOLA — Three Moments Birthday Surprise
+
+افتح index.html داخل المتصفح.
+الموقع 3 مشاهد فقط: مطر ورد، تورتة، الجواب والصورة.
+لا يحتاج اتصال إنترنت ولا مكتبات خارجية.
+التورتة مجسمة بصريًا باستخدام CSS perspective وتدرجات وليست WebGL 3D أو 4D حقيقية.
+كل الرسالة داخل index.html ويمكن تعديلها مباشرة.
