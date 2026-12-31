@@ -21,16 +21,130 @@
 #letterScene{background:radial-gradient(ellipse 65% 48% at 50% 25%,#694054,transparent 80%),#1c1225}.envelope{width:min(360px,90vw);height:215px;position:relative;margin:30px auto 40px;filter:drop-shadow(0 20px 20px #09060e88);cursor:pointer;transition:transform .3s}.envelope:hover{transform:translateY(-5px)}.env-body{position:absolute;inset:0;background:linear-gradient(135deg,#9e4e68,#59243f);border:1px solid #e9a8b7;border-radius:4px;overflow:hidden}.env-body:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.6%,#b56b8295 50%,transparent 51%),linear-gradient(35deg,transparent 49.6%,#cc7d9680 50%,transparent 51%)}.env-flap{position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(155deg,#bb748d,#783552);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s;z-index:2}.env-seal{position:absolute;width:61px;height:61px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#f1b5b8,#933e5e 70%);border:3px double #eeb8ba;top:81px;left:calc(50% - 30px);z-index:3;display:grid;place-items:center;font:italic bold 29px Georgia,serif;color:#fff0dc;box-shadow:1px 5px 8px #22091566;transition:opacity .3s}.envelope.open .env-flap{transform:rotateX(160deg)}.envelope.open .env-seal{opacity:0}.letter-wrap{width:min(100%,770px);margin:24px auto 20px;position:relative;display:none;animation:letterIn .75s var(--ease) both}.letter-wrap.show{display:block}@keyframes letterIn{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}.old-paper{background:repeating-linear-gradient(0deg,#efe3cb00 0px,#efe3cb00 30px,#aa937f0d 31px),radial-gradient(ellipse at 10% 8%,#fff8e7,#f1e2c9 76%,#e4d0b0);box-shadow:0 23px 55px #07040aa0,inset 0 0 35px #b98e644a;border:1px solid #dabd9a;border-radius:3px;padding:clamp(25px,6vw,64px);color:#493328;text-align:right;position:relative}.old-paper::before{content:'';position:absolute;inset:9px;border:1px solid #b998754b;pointer-events:none}.paper-decor{font-size:27px;text-align:center;margin:4px 0 24px;color:#9d5767}.old-paper h2{color:#7f364e;text-align:center;font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.5}.old-paper p{line-height:2.14;font-size:clamp(1rem,2.5vw,1.14rem);margin-bottom:19px}.old-paper strong{color:#84394e}.signature{text-align:left;font:italic 24px Georgia,serif;color:#91475e;margin-top:37px}.small-note{text-align:center;color:#f1d2df;font-size:.95rem;margin-top:16px}.spark-layer{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}.spark{position:absolute;width:9px;height:15px;background:var(--c);left:var(--x);top:-18px;opacity:0;animation:confetti 2.9s linear forwards;animation-delay:var(--d);transform:rotate(var(--r))}@keyframes confetti{0%{transform:translateY(-10px) rotate(0deg);opacity:1}80%{opacity:1}100%{transform:translateY(110vh) rotate(680deg);opacity:0}}.page-bottom{padding:40px 20px;text-align:center;color:#d8b8cc;background:#130b1b;font:14px Georgia,serif;letter-spacing:.08em}.hint{font-size:.83rem;color:#dec2ce}.fade-in{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.fade-in.visible{opacity:1;transform:translateY(0)}
 @media(max-width:600px){.stage{padding:80px 16px 72px}.gift-scene{transform:scale(.86);margin:-10px auto 2px}.balloon-scene{height:295px}.cake-stage{transform:scale(.85);transform-origin:center center;margin:-16px auto -8px}.story-photo{margin:24px auto 24px}.corner{top:auto;bottom:12px;left:10px}.small-btn{min-height:42px}.old-paper{padding:33px 22px}.old-paper p{line-height:2.05}.eyebrow{letter-spacing:.16em}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rain-word{display:none}.fade-in{opacity:1;transform:none}}
+
+/* BLOOM EDITION — isolated intro & procedurally animated bouquet */
+:root{--bloom-bg:#201026;--bloom-pink:#f5b5d0;--bloom-silver:#e1d7e2}
+body{background-color:#190e22}
+.film-intro{position:fixed;inset:0;z-index:110;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 80% 65% at 50% 43%,#5d2757 0%,#27132d 52%,#130b1f 100%);color:#fff2f8;transition:opacity .6s ease,visibility .6s;touch-action:pan-y}
+.film-intro.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.film-intro::before{content:'';position:absolute;inset:-20%;background:radial-gradient(circle at 48% 40%,#c84e9638,transparent 35%);filter:blur(16px);animation:filmGlow 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes filmGlow{to{transform:scale(1.3) translateY(-12px);opacity:.55}}
+.film-layer{position:absolute;inset:0;display:grid;place-items:center;padding:90px 18px 66px;opacity:0;pointer-events:none;transform:translateY(16px) scale(.96);transition:opacity .65s ease,transform .82s cubic-bezier(.18,.8,.2,1)}
+.film-layer.active{opacity:1;transform:translateY(0) scale(1)}
+.film-layer.leaving{opacity:0;transform:translateY(-15px) scale(1.035)}
+.film-inner{width:min(100%,500px);margin:auto;text-align:center;position:relative;z-index:2}
+.film-kicker{font:700 11px Georgia,serif;letter-spacing:.33em;color:#eec5d8;margin:0 0 11px}
+.film-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.4rem,10vw,5.1rem);font-weight:400;line-height:1.07;margin:0 0 14px;letter-spacing:-.035em;text-shadow:0 0 34px #e373b65c}
+.film-title em{font-style:italic;color:#ffb5d8}
+.film-caption{max-width:370px;margin:14px auto;color:#f8dce9;font-size:clamp(.9rem,3vw,1.12rem)}
+.film-next{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font:12px Georgia,serif;letter-spacing:.17em;color:#fff9;white-space:nowrap;z-index:7}
+.film-skip{position:absolute;right:18px;top:18px;z-index:9;border:1px solid #ffffff60;border-radius:28px;background:#ffffff15;color:#fff;padding:9px 17px;min-height:42px;backdrop-filter:blur(9px)}
+.film-progress{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#ffffff26;z-index:10}
+.film-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#ed9cc3,#faf0f4);box-shadow:0 0 14px #ffbfd4}
+.film-progress span.play{animation:filmProgress 13s linear forwards}
+@keyframes filmProgress{to{width:100%}}
+#filmConfetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.film-gift-wrap{height:270px;display:grid;place-items:center;transform:scale(.78);margin:-13px auto -10px}
+.film-gift-wrap .gift-scene{margin:0}
+.film-gift-wrap .gift{animation:miniGift 3s ease-in-out both}
+@keyframes miniGift{0%{transform:translateX(-50%) translateY(24px) rotateY(-17deg) scale(.8);opacity:0}24%{opacity:1}55%{transform:translateX(-50%) rotateY(-9deg) scale(1)}88%{transform:translateX(-50%) rotateY(6deg) scale(1.02)}}
+.film-gift-wrap .gift-lid{animation:filmLid 3.1s ease forwards}@keyframes filmLid{0%,43%{transform:none}80%,100%{transform:translateY(-110px) rotate(-13deg) rotateX(30deg)}}
+.film-gift-wrap .gift-bow{animation:filmBow 3.1s ease forwards}@keyframes filmBow{0%,43%{transform:none}80%,100%{transform:translateY(-108px) rotate(-13deg)}}
+.film-balloons{height:275px;position:relative;margin:0 auto 4px;overflow:hidden;max-width:460px}
+.film-balloon{position:absolute;bottom:-150px;left:var(--left);width:var(--w);height:calc(var(--w)*1.25);border-radius:49% 51% 49% 49%;background:radial-gradient(ellipse at 25% 19%,#fff9,transparent 25%),linear-gradient(115deg,#0003,transparent 45%,#fff5 70%,#0002),var(--shade);box-shadow:inset -12px -10px 20px #1a081e3b,0 8px 22px #0005;animation:filmRise var(--duration) ease-out var(--delay) forwards}
+.film-balloon:after{content:'';width:1px;height:95px;background:#e7d9e4aa;position:absolute;left:50%;top:100%}
+@keyframes filmRise{0%{transform:translateY(0) rotate(-10deg)}100%{transform:translateY(-350px) rotate(7deg)}}
+.film-cake{height:260px;position:relative;margin:0 auto 4px;width:290px;filter:drop-shadow(0 15px 22px #0c031385);animation:cakeReveal 2.8s ease both}
+@keyframes cakeReveal{from{transform:translateY(50px) scale(.8);opacity:0}25%{opacity:1}to{transform:translateY(0) scale(1)}}
+.film-cake-plate{position:absolute;width:285px;height:38px;bottom:27px;left:0;border-radius:50%;background:linear-gradient(#fff5,#e4b5c7,#917b9f);box-shadow:0 12px 20px #07040a88}
+.film-cake-base{position:absolute;width:235px;height:103px;bottom:42px;left:27px;border-radius:15px 15px 29% 29%;background:linear-gradient(90deg,#7e364e,#f8bacf 22%,#ffecdd 55%,#bc577b 91%,#762c52)}
+.film-cake-base:before{content:'';position:absolute;inset:-16px 0 auto;height:37px;border-radius:50%;background:radial-gradient(ellipse,#fff8ed,#f8cfdb 72%,#c16b91)}
+.film-cake-top{position:absolute;width:165px;height:72px;bottom:131px;left:62px;border-radius:12px 12px 33% 33%;background:linear-gradient(90deg,#9b4462,#ffe1dc 29%,#f3a5bc 75%,#874263)}
+.film-cake-top:before{content:'';position:absolute;inset:-13px 0 auto;height:29px;border-radius:50%;background:radial-gradient(ellipse,#fffef2,#ffe6e8 75%,#b45782)}
+.film-mini-candle{position:absolute;width:11px;height:42px;bottom:201px;left:var(--left);background:repeating-linear-gradient(40deg,#fff3ec 0 8px,#d778a2 8px 12px);border-radius:3px;box-shadow:inset 2px 1px 3px #fff8}
+.film-mini-candle:before{content:'';width:13px;height:22px;position:absolute;left:-1px;bottom:44px;background:radial-gradient(ellipse at 50% 70%,#fff8d7 7%,#ffd04f 35%,#ff793c 70%,transparent 73%);border-radius:58% 58% 48% 48%;animation:flicker .26s ease-in-out infinite alternate}
+@keyframes flicker{to{transform:rotate(6deg) scale(.83)}}
+.film-heart{position:relative;width:145px;height:145px;margin:54px auto 70px;transform:rotate(-45deg);background:radial-gradient(circle at 30% 30%,#fff5,#ffc9e2 38%,#d8639b 78%);border-radius:18px;filter:drop-shadow(0 12px 27px #ffa4da88);animation:heartIn 2.7s ease both}
+.film-heart:before,.film-heart:after{content:'';position:absolute;width:145px;height:145px;border-radius:50%;background:inherit}
+.film-heart:before{top:-74px;left:0}.film-heart:after{left:74px;top:0}
+@keyframes heartIn{0%{opacity:0;transform:translateY(60px) rotate(-45deg) scale(.4)}45%{opacity:1}80%{transform:rotate(-45deg) scale(1.05)}100%{transform:rotate(-45deg) scale(1)}}
+.film-heart-stars{position:absolute;inset:0;pointer-events:none}
+.film-heart-stars i{position:absolute;top:var(--y);left:var(--x);font-style:normal;color:#ffe7f5;filter:drop-shadow(0 0 12px #fff);font-size:var(--s);animation:twinkle 1.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes twinkle{to{opacity:.15;transform:scale(.6)}}
+.replay-film{position:fixed;right:14px;bottom:16px;z-index:36;font-size:.76rem;background:#30162ecf;color:#ffe6f3;border:1px solid #f9c9df8c;padding:9px 12px;border-radius:30px;backdrop-filter:blur(10px)}
+/* Rose and bouquet: separate stem, petals and center, no raster substitutes */
+.bouquet-stage{background:radial-gradient(ellipse at 50% 58%,#8a3d5e4a 0%,transparent 61%),linear-gradient(158deg,#1b1026,#3a1b3c 58%,#160f29);transition:background-color .65s}
+.bouquet-stage[data-theme="1"]{background:radial-gradient(ellipse at 50% 54%,#e7a4c455,transparent 60%),linear-gradient(145deg,#211426,#48243c,#1b1228)}
+.bouquet-stage[data-theme="2"]{background:radial-gradient(ellipse at 50% 54%,#e9d5ab55,transparent 60%),linear-gradient(145deg,#281d26,#49333a,#1b1528)}
+.bouquet-stage[data-theme="3"]{background:radial-gradient(ellipse at 50% 54%,#e6c4db55,transparent 60%),linear-gradient(145deg,#281728,#3e2a50,#191228)}
+.bouquet-stage[data-theme="4"]{background:radial-gradient(ellipse at 50% 54%,#dca9ad55,transparent 60%),linear-gradient(145deg,#2f1425,#5c243e,#1d1029)}
+.bouquet-stage[data-theme="5"]{background:radial-gradient(ellipse at 50% 54%,#ffe0d555,transparent 60%),linear-gradient(145deg,#2a1e29,#54334b,#191329)}
+.bloom-display{height:390px;max-width:490px;margin:0 auto 18px;position:relative;perspective:900px;overflow:visible}
+.bloom-glow{position:absolute;width:310px;height:310px;border-radius:50%;top:20px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,#ffd5e328,transparent 73%);filter:blur(16px)}
+.bloom-flowers{position:absolute;inset:0;transform-origin:50% 85%;filter:drop-shadow(0 14px 13px #08030873)}
+.flower-unit{position:absolute;width:120px;height:316px;bottom:11px;left:calc(50% - 60px);transform:translateX(var(--fx)) rotate(var(--tilt)) scale(var(--scale));transform-origin:50% 92%;opacity:0;transition:transform 1.15s cubic-bezier(.18,.8,.19,1),opacity .7s ease;z-index:var(--z)}
+.bloom-stage-ready .flower-unit{opacity:1}
+.flower-stem{position:absolute;width:8px;height:192px;bottom:0;left:56px;border-radius:70% 40% 25% 25%;background:linear-gradient(90deg,#1f3a2c,#709464 49%,#214435);box-shadow:inset 1px 0 2px #fff4;transform:rotate(0deg)}
+.flower-leaf{position:absolute;width:47px;height:24px;background:linear-gradient(130deg,#365e3d,#9db37b 48%,#2b5b47);border-radius:100% 0 100% 0;bottom:var(--bottom);left:var(--left);transform:rotate(var(--rotate));box-shadow:inset 0 2px 4px #ffffff24}
+.flower-head{position:absolute;width:118px;height:125px;left:1px;top:2px;transform-origin:50% 86%;animation:flowerWind 5s ease-in-out infinite alternate;animation-delay:var(--wind)}
+@keyframes flowerWind{to{transform:rotate(3deg) translateX(3px)}}
+.flower-petal{position:absolute;left:44px;top:37px;width:35px;height:72px;border-radius:50% 0 50% 50%;transform-origin:bottom center;transform:rotate(var(--closed)) scaleY(.32) scaleX(.64);opacity:.72;background:radial-gradient(ellipse at 22% 25%,#fff9 0%,transparent 37%),linear-gradient(95deg,var(--petal-dark),var(--petal-light) 43%,var(--petal-main) 84%);box-shadow:inset 4px 3px 7px #fff5,inset -4px -7px 10px #49071b38,0 1px 3px #23060b55;transition:transform 1.45s cubic-bezier(.14,.73,.18,1.07),opacity 1.2s;transition-delay:var(--delay);backface-visibility:hidden}
+.bloom-stage-ready .flower-petal{transform:rotate(var(--open)) translateY(-8px) scaleY(var(--vary)) scaleX(var(--vary-x));opacity:1}
+.flower-petal.vein:after{content:'';position:absolute;bottom:8px;left:47%;height:70%;border-left:1px solid #fff5;transform:rotate(4deg)}
+.flower-center{position:absolute;left:53px;top:74px;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 33% 30%,#fffbe3,#eec666 45%,#97533b 90%);box-shadow:0 0 0 4px #ffe2b164,inset 2px 1px 4px #fff8;opacity:0;transform:scale(.2);transition:transform .8s 1.25s,opacity .6s 1.25s;z-index:7}
+.bloom-stage-ready .flower-center{opacity:1;transform:scale(1)}
+.bloom-ribbon{position:absolute;bottom:36px;left:50%;width:175px;height:32px;transform:translateX(-50%) rotate(6deg) scaleX(.05);transform-origin:center;background:linear-gradient(0deg,#71324e,#f0a9c7 39%,#fff0e8 51%,#c7648e 77%,#662a4c);border-radius:6px 9px 9px 6px;box-shadow:0 5px 10px #0a061488,inset 0 2px 3px #fff7;z-index:20;opacity:0;transition:transform 1.1s 1.7s cubic-bezier(.22,.7,.25,1),opacity .3s 1.7s}
+.bloom-ribbon:before,.bloom-ribbon:after{content:'';position:absolute;top:-7px;width:44px;height:35px;border:9px solid #e7a0c0;border-radius:55% 8% 55% 12%;box-shadow:inset 0 2px 8px #fff6}
+.bloom-ribbon:before{left:66px;transform:rotate(-36deg)}.bloom-ribbon:after{right:15px;transform:rotate(29deg)}
+.bloom-stage-ready .bloom-ribbon{opacity:1;transform:translateX(-50%) rotate(6deg) scaleX(1)}
+.bloom-particle{position:absolute;width:12px;height:19px;border-radius:50% 0 50% 50%;background:linear-gradient(120deg,#ffe6f0,#d777a2);top:-35px;left:var(--x);opacity:0;pointer-events:none;animation:petalDrift var(--duration) linear var(--delay) forwards;transform-origin:bottom center;z-index:4}
+@keyframes petalDrift{12%{opacity:.65}83%{opacity:.5}100%{opacity:0;transform:translate(var(--dx),460px) rotate(490deg)}}
+.bouquet-options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:680px;margin:6px auto 15px}
+.bouquet-choice{min-width:93px;min-height:45px;padding:10px 13px;border:1px solid #f9d0df68;border-radius:999px;color:#fff2f7;background:#ffffff12;font-size:.91rem;transition:background .2s,transform .2s}
+.bouquet-choice[aria-pressed="true"]{background:#f7c5da;color:#422038;font-weight:700;box-shadow:0 5px 17px #12041750}
+.bouquet-actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-bottom:18px}
+.bouquet-status{font-size:.88rem;color:#efdce8;min-height:23px;line-height:1.7}
+@media(max-width:600px){.film-layer{padding:76px 14px 60px}.film-gift-wrap{height:230px;transform:scale(.67)}.film-balloons{height:235px}.film-heart{width:115px;height:115px;margin:48px auto 61px}.film-heart:before,.film-heart:after{width:115px;height:115px}.film-heart:before{top:-57px}.film-heart:after{left:57px}.bloom-display{height:330px;transform:scale(.88);margin:-8px auto -13px}.bouquet-choice{min-width:87px;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.film-intro,.film-layer,.flower-unit,.flower-petal,.bloom-ribbon{transition:none!important;animation:none!important}.bloom-stage-ready .flower-petal{transition:none!important}.bloom-particle{display:none}}
+
 </style>
 </head>
 <body>
+
+<!-- Cinematic opening: overlaps scenes without removing the original five experiences -->
+<div class="film-intro" id="filmIntro" role="dialog" aria-label="مقدمة عيد ميلاد لولا" aria-modal="true">
+ <canvas id="filmConfetti" aria-hidden="true"></canvas>
+ <button class="film-skip" id="skipFilm" type="button">تخطي المقدمة ←</button>
+ <div class="film-layer active" data-film="0"><div class="film-inner"><p class="film-kicker">THE STORY BEGINS · 01.01.2027</p><h2 class="film-title" dir="ltr">Just for <em>you.</em></h2><div class="film-gift-wrap"><div class="gift-scene" aria-hidden="true"><div class="gift"><div class="gift-front"></div><div class="gift-center">LOLA</div><div class="gift-lid"><div class="top"></div><div class="face"></div></div><div class="gift-bow"></div></div><div class="gift-glow"></div></div></div><p class="film-caption">أول هدية… مخصوص لقلبك يا لولا ♡</p></div></div>
+ <div class="film-layer" data-film="1"><div class="film-inner"><p class="film-kicker">A LITTLE MAGIC</p><h2 class="film-title" dir="ltr">More <em>joy.</em></h2><div class="film-balloons" id="filmBalloons"></div><p class="film-caption">كل سنة وإنتِ ضحكتي الحلوة وفرحتي 🎈</p></div></div>
+ <div class="film-layer" data-film="2"><div class="film-inner"><p class="film-kicker">CLOSE YOUR EYES</p><h2 class="film-title" dir="ltr">Make a <em>wish.</em></h2><div class="film-cake" aria-hidden="true"><div class="film-cake-plate"></div><div class="film-cake-base"></div><div class="film-cake-top"></div><i class="film-mini-candle" style="--left:102px"></i><i class="film-mini-candle" style="--left:139px"></i><i class="film-mini-candle" style="--left:176px"></i></div><p class="film-caption">الأمنية الأحلى لسه جاية… 🎂</p></div></div>
+ <div class="film-layer" data-film="3"><div class="film-heart-stars" id="filmStars"></div><div class="film-inner"><p class="film-kicker">01 · 01 · 2027</p><div class="film-heart" aria-hidden="true"></div><h2 class="film-title" dir="ltr">Happy Birthday,<br><em>Lola!</em></h2><p class="film-caption">إنتِ أحلى بداية لكل سنة جديدة يا آلاء ❤️</p></div></div>
+ <div class="film-next">MADE WITH LOVE · JOJO</div><div class="film-progress"><span id="filmProgress"></span></div>
+</div>
+<button class="replay-film" id="replayFilm" type="button">↺ شوفي المقدمة تاني</button>
+
 <div class="heart-rain" id="rain" aria-hidden="true"></div><div class="spark-layer" id="sparks" aria-hidden="true"></div>
 <div class="corner"><button class="small-btn" id="rainToggle" type="button" aria-label="إيقاف أو تشغيل مطر القلوب">♥ المطر: شغال</button></div>
 <section class="stage" id="intro"><div class="topbrand">LOLA · 01.01.2027</div><div class="ambient a1"></div><div class="ambient a2"></div><span class="floating-heart" style="top:19%;left:13%">♡</span><span class="floating-heart" style="top:73%;right:12%;animation-delay:-2s">♥</span><div class="stage-content"><p class="eyebrow fade-in">a little magic · only for you</p><h1 class="latin fade-in" dir="ltr">Just for <span class="highlight">you,</span><br>Lola ♡</h1><p class="sub fade-in">في يوم ميلادك، عايز أهديكي حاجة صغيرة… بس من كل قلبي 💗</p><div class="gift-scene"><div class="gift" id="gift"><div class="gift-front"></div><div class="gift-center">FOR LOLA</div><div class="gift-lid"><div class="top"></div><div class="face"></div></div><div class="gift-bow"></div></div><div class="gift-glow"></div></div><div class="btnrow"><button class="btn" id="openGift">🎁 افتحي هديتك</button></div><p class="hint">اضغطي على الهدية يا لولتي</p></div><span class="num">01 / 05</span></section>
 <section class="stage" id="joy"><div class="topbrand">A LITTLE MORE JOY</div><div class="stage-content"><p class="eyebrow fade-in">for every smile you gave me</p><h2 class="latin fade-in">More <span class="highlight">joy</span> for you</h2><p class="sub fade-in">كل سنة وإنتِ سبب الفرحة والحاجة الحلوة اللي في أيامي ✨</p><div class="balloon-scene" id="balloons" aria-label="بالونات وردية وفضية متحركة"></div><button class="btn" data-next="wish">يلا نولّع الشموع 🎂</button></div><span class="num">02 / 05</span></section>
 <section class="stage" id="wish"><div class="topbrand">MAKE A WISH</div><div class="stage-content"><p class="eyebrow fade-in">your special day</p><h2 class="latin fade-in">Make a <span class="highlight">wish</span> ✨</h2><p class="sub fade-in">اقفلي عينيكي واطلبي أمنية يا قلبي… واطفي الشموع واحدة واحدة 🕯️</p><div class="cake-stage"><div class="cake-halo"></div><div class="cake-shadow"></div><div class="cake-platter"></div><div class="cake"><div class="tier bottom"></div><div class="tier top"></div><div class="cake-deco" id="berries"></div><div class="candles"><button class="candle" type="button" aria-label="إطفاء الشمعة الأولى"><i class="flame"></i></button><button class="candle" type="button" aria-label="إطفاء الشمعة الثانية"><i class="flame"></i></button><button class="candle" type="button" aria-label="إطفاء الشمعة الثالثة"><i class="flame"></i></button></div></div></div><p id="wishStatus" class="hint" aria-live="polite">🕯️ لسه ٣ شمعات منورين</p><div class="btnrow"><button class="btn secondary" id="reLight" type="button">ولّعي الشموع تاني</button><button class="btn" id="toBirthday" data-next="birthday" type="button" disabled>أمنيتك وصلت! كمّلي ♡</button></div></div><span class="num">03 / 05</span></section>
 <section class="stage" id="birthday"><div class="topbrand">HAPPY BIRTHDAY</div><div class="stage-content"><p class="eyebrow fade-in">01 january · a new beginning</p><div class="birthday-heart" aria-hidden="true"><div class="heart-string"></div></div><h2 class="latin fade-in" dir="ltr">Happy Birthday,<br><span class="highlight">Lola!</span> ♡</h2><p class="sub fade-in">النهارده عيد ميلادك… وأول يوم في سنة جديدة. يا رب تبقى أجمل بداية لينا إحنا الاتنين ❤️</p><button class="btn" data-next="memory" id="birthdayNext">في حاجة تانية من قلبي ليكي 💌</button></div><span class="num">04 / 05</span></section>
-<section class="stage" id="memory"><div class="topbrand">OUR LITTLE MEMORY</div><div class="stage-content"><p class="eyebrow fade-in">a picture of us · just our story</p><h2 class="fade-in">حكاية شبهنا إحنا ♡</h2><p class="sub fade-in">كان نفسي نتصور سوا وننزّل صورنا… فعملتلك الحكاية دي على طريقتي. وإن شاء الله ييجي اليوم اللي نملأ فيه ألبوم حقيقي بذكرياتنا 🥹</p><figure class="story-photo"><img src="assets/our-cafe-watercolor.webp" alt="رسمة مائية لآلاء وجوجو قاعدين مع بعض في كافيه وقت الغروب" loading="lazy"><figcaption class="caption">you & me — our little universe ♡</figcaption></figure><button class="btn" data-next="letterScene">افتحي آخر مفاجأة… الجواب 💌</button></div><span class="num">05 / 05</span></section>
+<section class="stage" id="memory"><div class="topbrand">OUR LITTLE MEMORY</div><div class="stage-content"><p class="eyebrow fade-in">a picture of us · just our story</p><h2 class="fade-in">حكاية شبهنا إحنا ♡</h2><p class="sub fade-in">كان نفسي نتصور سوا وننزّل صورنا… فعملتلك الحكاية دي على طريقتي. وإن شاء الله ييجي اليوم اللي نملأ فيه ألبوم حقيقي بذكرياتنا 🥹</p><figure class="story-photo"><img src="assets/our-cafe-watercolor.webp" alt="رسمة مائية لآلاء وجوجو قاعدين مع بعض في كافيه وقت الغروب" loading="lazy"><figcaption class="caption">you & me — our little universe ♡</figcaption></figure><button class="btn" data-next="bouquetScene">شوفي بوكيه الورد وبعدين الجواب 🌹</button></div><span class="num">05 / 05</span></section>
+
+<section class="stage bouquet-stage" id="bouquetScene" data-theme="0">
+<div class="topbrand">SIX BOUQUETS · ONE LOVE</div><div class="stage-content">
+<p class="eyebrow fade-in">the bloom collection · for lola</p>
+<h2 class="latin fade-in" dir="ltr">Flowers for <span class="highlight">Lola</span> 🌸</h2>
+<p class="sub fade-in">ست باقات مختلفة… وكل وردة بتفتح قدّام عينيكي. اختاري اللون اللي بتحبيه وشوفيها بتتجمع ليكي في بوكيه واحد ♡</p>
+<div class="bloom-display" id="bloomDisplay" aria-label="باقة ورد متحركة بتلاتها تتفتح بالتدريج"><div class="bloom-glow"></div><div id="bloomFlowers" class="bloom-flowers"></div><div class="bloom-ribbon" aria-hidden="true"></div><div id="bloomParticles"></div></div>
+<div class="bouquet-options" id="bouquetOptions" role="group" aria-label="اختاري بوكيه الورد">
+<button class="bouquet-choice" data-bouquet="0" aria-pressed="true">🌹 وردي</button><button class="bouquet-choice" data-bouquet="1" aria-pressed="false">🌺 روز</button><button class="bouquet-choice" data-bouquet="2" aria-pressed="false">🌼 شامبين</button><button class="bouquet-choice" data-bouquet="3" aria-pressed="false">🌷 لافندر</button><button class="bouquet-choice" data-bouquet="4" aria-pressed="false">❤️ نبيتي</button><button class="bouquet-choice" data-bouquet="5" aria-pressed="false">🤍 عاجي</button>
+</div>
+<p class="bouquet-status" id="bouquetStatus" aria-live="polite">باقة الورد الوردية… مخصوص لعيون لولا 🌸</p>
+<div class="bouquet-actions"><button class="btn secondary" id="bloomAgain" type="button">🌸 خلي الوردة تتفتح تاني</button><button class="btn" data-next="letterScene">اقري جوابي ليكي 💌</button></div>
+</div><span class="num">✦ BLOOM ✦</span>
+</section>
+
 <section class="stage" id="letterScene"><div class="topbrand">A LETTER FROM JOJO</div><div class="stage-content"><p class="eyebrow fade-in">handwritten with all my love</p><h2 class="fade-in">جواب من جوجو للولا 💌</h2><p class="sub fade-in">آخر حاجة… مش هدية غالية، بس كل كلمة فيها طالعة من قلبي. افتحي الظرف يا حبيبتي.</p><button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="letterWrap" aria-label="اضغطي لفتح خطاب جوجو"><span class="env-body"></span><span class="env-flap"></span><span class="env-seal">L</span></button><div class="letter-wrap" id="letterWrap"><article class="old-paper" dir="rtl"><div class="paper-decor">❦ ♡ ❦</div><h2>إلى لولا، حبيبتي وأجمل حاجة حصلتلي ❤️</h2>
 <p>النهارده أحلى يوم في الدنيا، عشان النهارده عيد ميلادك يا لولا. 🥹❤️</p>
 <p>والأحلى إن عيد ميلادك بييجي مع بداية سنة جديدة، وكأن ربنا بيقولنا إن كل سنة ممكن تكون بداية جديدة لينا، نحب بعض فيها أكتر، ونقرب من بعض أكتر، ونتعلم إزاي نخلي بعض مبسوطين.</p>
@@ -82,5 +196,55 @@ let letterOpen=false;$('#envelope').addEventListener('click',()=>{letterOpen=!le
 function party(n=80){const layer=$('#sparks');const hues=['#f9d2e3','#b884b7','#fff2d9','#e0d7e9','#d28ca9'];for(let i=0;i<n;i++){let el=document.createElement('i');el.className='spark';el.style.cssText=`--c:${hues[i%hues.length]};--x:${Math.random()*100}%;--d:${Math.random()*0.6}s;--r:${Math.random()*360}deg;width:${5+Math.random()*8}px;height:${6+Math.random()*10}px`;layer.append(el);setTimeout(()=>el.remove(),3600)}}$('#celebrate').addEventListener('click',()=>party(120));$('#birthdayNext').addEventListener('click',()=>party(50));
 const observe=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observe.unobserve(e.target)}}),{threshold:.12});$$('.fade-in').forEach(e=>observe.observe(e));
 </script>
+
+<script>
+(function(){
+'use strict';
+const film=document.getElementById('filmIntro'),filmLayers=[...document.querySelectorAll('.film-layer')];
+const filmProgress=document.getElementById('filmProgress');
+const filmCanvas=document.getElementById('filmConfetti'),ctx=filmCanvas.getContext('2d',{alpha:true});
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let filmTimers=[],playing=false,raf=0,particles=[],lastFrame=0;
+function sizeCanvas(){const d=Math.min(window.devicePixelRatio||1,1.8);filmCanvas.width=Math.round(innerWidth*d);filmCanvas.height=Math.round(innerHeight*d);filmCanvas.style.width=innerWidth+'px';filmCanvas.style.height=innerHeight+'px';ctx.setTransform(d,0,0,d,0,0)}
+sizeCanvas();window.addEventListener('resize',sizeCanvas,{passive:true});
+const balloonBox=document.getElementById('filmBalloons');const filmColors=['#f0b3d0','#c9bfd3','#aa5f91','#f4d6e0','#db84b5'];
+for(let i=0;i<13;i++){const b=document.createElement('i');b.className='film-balloon';b.style.cssText=`--left:${3+(i*19.7)%91}%;--w:${41+(i*13)%31}px;--shade:${filmColors[i%5]};--duration:${2.4+(i%4)*.3}s;--delay:${(i%7)*.16}s`;balloonBox.append(b)}
+const stars=document.getElementById('filmStars');for(let i=0;i<24;i++){const e=document.createElement('i');e.textContent=i%3?'✧':'✦';e.style.cssText=`--x:${(i*41.8)%97}%;--y:${(i*23.3)%86}%;--s:${11+i%3*7}px;--d:-${i%5*.4}s`;stars.append(e)}
+function confetti(count,fromCenter=false){const colors=['#f5b5d0','#ddcde2','#ffffff','#b95a9c','#ffe4ec'];for(let i=0;i<count;i++){const x=fromCenter?innerWidth/2+(Math.random()-.5)*80:Math.random()*innerWidth;const vy=fromCenter?-2.1-Math.random()*6:1.8+Math.random()*2;particles.push({x,y:fromCenter?innerHeight*.52:-16-Math.random()*100,vx:(Math.random()-.5)*(fromCenter?11:2.7),vy,spin:Math.random()*6,a:0.6+Math.random()*.4,sz:3+Math.random()*5,color:colors[i%colors.length],life:0})}if(!raf){lastFrame=performance.now();raf=requestAnimationFrame(drawConfetti)}}
+function drawConfetti(now){const dt=Math.min((now-lastFrame)/16.67,2.3);lastFrame=now;ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life<250&&p.y<innerHeight+35);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.075*dt;p.spin+=.1*dt;p.life+=dt;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.spin);ctx.globalAlpha=Math.min(1,Math.max(0,(innerHeight+35-p.y)/120));ctx.fillStyle=p.color;ctx.fillRect(-p.sz/2,-p.sz/2,p.sz,p.sz*1.5);ctx.restore()}if(particles.length){raf=requestAnimationFrame(drawConfetti)}else{raf=0;ctx.clearRect(0,0,innerWidth,innerHeight)}}
+function cancelFilmTimers(){filmTimers.forEach(clearTimeout);filmTimers=[];particles=[];if(raf)cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,innerWidth,innerHeight)}
+function endFilm(){playing=false;cancelFilmTimers();film.classList.add('is-done');film.setAttribute('aria-hidden','true');document.getElementById('skipFilm').blur();document.body.style.overflow='';}
+function goScene(n){if(!playing)return;filmLayers.forEach((el,i)=>{el.classList.toggle('active',i===n);el.classList.toggle('leaving',i===n-1)});if(n===0)confetti(150,true);if(n===3)confetti(200,true)}
+function playFilm(){cancelFilmTimers();filmLayers.forEach(el=>{el.classList.remove('active','leaving')});film.classList.remove('is-done');film.removeAttribute('aria-hidden');document.body.style.overflow='hidden';playing=true;filmProgress.classList.remove('play');void filmProgress.offsetWidth;filmProgress.classList.add('play');goScene(0);[3150,6300,9450].forEach((ms,i)=>filmTimers.push(setTimeout(()=>goScene(i+1),ms)));filmTimers.push(setTimeout(endFilm,13000))}
+document.getElementById('skipFilm').addEventListener('click',endFilm);
+document.getElementById('replayFilm').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'instant'});playFilm()});
+if(reduced){endFilm()}else{playFilm()}
+window.addEventListener('pagehide',cancelFilmTimers);
+// Six bespoke procedural bouquets: every visible flower is 3 layers of divs (stem, six petals, center).
+const bouquets=[
+{title:'باقة الورد الوردية… مخصوص لعيون لولا 🌸',colors:['#f0a3c2','#ffe0ed','#ad527b']},
+{title:'باقة روز هادية… زي ضحكتك يا لولا 🌹',colors:['#d987a9','#fbd2e1','#8d3f69']},
+{title:'باقة الشامبين… لأنك هديتي الأحلى ✨',colors:['#f0d6ae','#fff6df','#ac815d']},
+{title:'لافندر ناعم… عشان أيامك كلها تبقى سلام 💜',colors:['#b99edc','#f0dbfa','#7662aa']},
+{title:'باقة نبيتي من القلب… بحبك يا نور عيني ❤️',colors:['#af3b66','#ee8aaa','#641b47']},
+{title:'ورد عاجي زي القمر… لولتي الجميلة 🤍',colors:['#f1e9df','#fffef5','#b8a4b8']}
+];
+const display=document.getElementById('bloomDisplay'),flowers=document.getElementById('bloomFlowers'),bg=document.getElementById('bouquetScene'),petalLayer=document.getElementById('bloomParticles');
+const html=(tag,cls)=>{const a=document.createElement(tag);a.className=cls;return a};
+let bloomRestart=0,activeBouquet=0,bloomSeen=false;
+function spawnPetals(){petalLayer.replaceChildren();if(reduced)return;for(let i=0;i<17;i++){const p=html('i','bloom-particle');p.style.cssText=`--x:${(i*43.1)%94}%;--dx:${Math.round((Math.random()-.5)*135)}px;--duration:${5+Math.random()*4}s;--delay:${(i%8)*.4}s`;petalLayer.append(p)}setTimeout(()=>petalLayer.replaceChildren(),9800)}
+function bloom(index){activeBouquet=index;bg.dataset.theme=index;document.getElementById('bouquetStatus').textContent=bouquets[index].title;document.querySelectorAll('.bouquet-choice').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));display.classList.remove('bloom-stage-ready');flowers.replaceChildren();const pal=bouquets[index].colors;
+// rear to front: individual units place at a different x, tilt and scale
+const stems=[[-100,-22,.78,1],[-52,-12,.93,3],[1,1,1.08,6],[57,17,.91,4],[103,27,.8,2]];
+stems.forEach(([x,tilt,scale,z],fi)=>{const unit=html('div','flower-unit');unit.style.cssText=`--fx:${x}px;--tilt:${tilt}deg;--scale:${scale};--z:${z}`;const stem=html('div','flower-stem');unit.append(stem);for(let j=0;j<2;j++){const leaf=html('i','flower-leaf');leaf.style.cssText=`--bottom:${56+j*68}px;--left:${j===0?58:17}px;--rotate:${j===0?-22:151}deg`;unit.append(leaf)}const head=html('div','flower-head');head.style.setProperty('--wind',`${fi*-.46}s`);
+// 6 offset petals are deliberately layered in a circle, hinge at bottom center
+for(let j=0;j<6;j++){const petal=html('i','flower-petal'+(j%2?' vein':''));const close=-12+(j%3)*11;const open=[-94,-58,-22,25,60,96][j];petal.style.cssText=`--closed:${close}deg;--open:${open}deg;--petal-main:${pal[0]};--petal-light:${pal[1]};--petal-dark:${pal[2]};--delay:${(fi*.14+j*.135).toFixed(2)}s;--vary:${(0.85+(j%3)*.09).toFixed(2)};--vary-x:${(.94+(j%2)*.09).toFixed(2)};z-index:${[2,3,4,5,4,3][j]}`;head.append(petal)}head.append(html('span','flower-center'));unit.append(head);flowers.append(unit)});
+window.clearTimeout(bloomRestart);bloomRestart=window.setTimeout(()=>display.classList.add('bloom-stage-ready'),65);spawnPetals()}
+const watcher=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){bloomSeen=true;bloom(activeBouquet);watcher.disconnect()}}),{threshold:.2});watcher.observe(bg);
+document.querySelectorAll('.bouquet-choice').forEach(btn=>btn.addEventListener('click',()=>bloom(+btn.dataset.bouquet)));
+document.getElementById('bloomAgain').addEventListener('click',()=>bloom(activeBouquet));
+})();
+</script>
+
 </body>
 </html>
