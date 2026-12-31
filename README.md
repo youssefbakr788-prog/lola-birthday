@@ -1,9 +1,21 @@
-# LOLA — THE LOVE BOX | 01.01.2027
+# Lola · A Little Birthday Magic · 01.01.2027
 
-A standalone interactive Three.js romantic birthday gift website. Open `index.html` in a browser with an internet connection to load Three.js and Google Fonts. The romantic instrumental music is included locally at `assets/romantic-melody.wav` and starts after a click/tap. 6 procedural 3D presents, 3D birthday cake, burgundy vintage letter, ambient love whispers, rose petals and fireworks.
+A complete offline-first, responsive one-page Arabic birthday website for Lola.
 
-**Realism note:** Interactive 3D objects are built using procedural geometry and PBR-style materials; they are not photoreal scanned models. "4D" is interpreted as visual + interaction + sound + timed animation, not literal four-dimensional physical rendering. Device performance varies. No photo assets or personal photographs are included.
+## Open
+Double click `index.html` in Chrome, Edge, Safari or Firefox. The image is included at `assets/our-cafe-watercolor.webp`. No external dependencies, no CDN, no tracking and no music.
 
-To edit the long personal Arabic letter, edit the paragraphs inside `<article class="parchment">` in `index.html`.
+## Experience
+1. Gift box with 3D CSS perspective, opening lid, rain of Arabic love notes
+2. Balloons
+3. Layered 3D-style cake with three individually extinguishable candles
+4. Birthday balloon heart + celebration
+5. Watercolor illustration memory from the supplied image
+6. Antique-paper letter with the complete user-supplied text and the requested added sentence
 
-The page does not use a backend and does not send wishes or data to a server. Three.js and web fonts load from CDNs. The package includes all project-specific audio.
+## Notes
+The gift and cake use CSS 3D perspective, layered gradients and shading, rather than geometry rendered by Three.js. This prioritizes visible shapes and smooth performance without external network requirements.
+
+## Files
+- `index.html` — website and its source code (single file)
+- `assets/our-cafe-watercolor.webp` — user-provided illustration
