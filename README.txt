@@ -1,14 +1,4 @@
-LOLA — Simple Birthday Surprise
-01.01.2027
-
-النسخة البسيطة النهائية
-1) افتح index.html مباشرة في Chrome أو Edge أو على الموبايل.
-2) اضغط «افتحي مفاجأتك يا لولا».
-3) اطفي الشموع (3 ضغطات)، ثم اضغط «افتحي الجواب».
-4) اضغط الختم L لفتح الجورنال العتيق وقراءة الرسالة.
-5) زر «احتفال صغير ليكي» يطلق القصاصات الملونة.
-
-الرسومات: كعكة مجسمة بصريًا بتدرجات CSS، ولوحة أصلية SVG للبوكيه والقمر والقلوب.
-الموسيقى: لا توجد، لتجنب مشكلات الإزعاج والتقطيع.
-المكتبات: لا توجد. الخطوط الخارجية اختيارية، ويعمل الموقع بخطوط النظام دون إنترنت.
-لم يتم تعديل أي مستودع GitHub.
+LOLA Birthday — Clean Final
+Open index.html in any modern browser. All assets are local.
+Full-screen scene navigation by Next/Previous buttons, keyboard arrows.
+Cake: tap candles. Rose: bloom on entry or tap. Letter: open the envelope.
